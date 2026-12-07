@@ -159,3 +159,8 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
           ./tectonic -X compile paper/main.tex
           test -s paper/main.pdf
+      - name: Upload compiled preprint PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-main-pdf
+          path: paper/main.pdf

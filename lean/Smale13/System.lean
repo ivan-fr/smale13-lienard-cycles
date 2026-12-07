@@ -19,13 +19,15 @@ This module formalizes in pure-kernel Lean 4.36.0:
    `(0, 0)` for all four explicit witnesses (matching the stable innermost cycle `C1` of each).
 5. `lienard_reversible_iff_even`: A classical polynomial Lienard system (`g(x) = x`) is
    time-reversible under `(x, y, t) ↦ (-x, y, -t)` iff every odd coefficient of `F` vanishes.
-6. `classical_lienard_composition_obstruction`: Any Christopher composition center
-   `F = Ftilde ∘ A`, `G = (1/2) X^2 = Gtilde ∘ A` with `deg A >= 2` forces `deg A = 2`,
-   `A(X) = c X^2 + d` (`c ≠ 0`), and `F` strictly even (non-existence of non-even composition
+6. `classical_lienard_composition_obstruction`: Machine-checked Lean 4 formalization of the
+   classical elementary result (Cherkas 1972; Christopher 1999) that any composition
+   factorization `F = Ftilde ∘ A`, `G = (1/2) X^2 = Gtilde ∘ A` with `deg A >= 2` forces
+   `deg A = 2`, `A(X) = c X^2 + d` (`c ≠ 0`), and `F` strictly even (no non-even composition
    centers when `g(x) = x`).
-7. `lienard_odd_part_basis_bounds`: Exact odd-perturbation basis decomposition proving
-   dimension `⌊(n + 1)/2⌋` for first-order reversible perturbations and nonlinear center-focus
-   count `k_max(n) = ⌊(n - 1)/2⌋`.
+7. `lienard_odd_part_basis_bounds`: Exact monomial basis decomposition of the odd part
+   `oddPart F = (1/2) (F(X) - F(-X))`, proving that it lies in the `⌊(n + 1)/2⌋`-dimensional
+   span of `{X, X^3, ..., X^{2⌊(n-1)/2⌋+1}}`, dropping to `⌊(n - 1)/2⌋` odd monomials when
+   `F.coeff 1 = 0`.
 -/
 
 namespace Smale13
@@ -276,7 +278,7 @@ theorem lienard_four_systems_origin_repelling :
   unfold a6_1 a7_1 a8_1 a9_1
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
 
-/-! ### 4. Reversibility, Christopher Composition Obstruction & Odd-Basis Ceilings -/
+/-! ### 4. Reversibility, Composition-Center Obstruction & Odd-Part Basis Decomposition -/
 
 private lemma X_pow_comp (q : Polynomial ℝ) (n : ℕ) : (X ^ n).comp q = q ^ n := by
   induction n with
@@ -414,9 +416,10 @@ theorem lienard_reversible_iff_even (F : Polynomial ℝ) :
     have hx := congrArg (fun p => p.eval x) h
     simpa [eval_comp] using hx
 
-/-- **Classical Lienard Christopher Composition-Center Obstruction (`g(x) = x`).**
-In a classical polynomial Lienard system with restoring force `g(x) = x` (potential
-`G(x) = (1/2) x^2`), if `(F, G)` satisfies Christopher's composition condition
+/-- **Classical Lienard Composition-Center Obstruction (`g(x) = x`).**
+Machine-checked Lean 4 formalization of the classical elementary algebraic fact
+(Cherkas 1972; Christopher 1999): in a classical polynomial Lienard system with restoring force
+`g(x) = x` (potential `G(x) = (1/2) x^2`), if `(F, G)` satisfies the composition condition
 `F = Ftilde ∘ A` and `G = Gtilde ∘ A` for some polynomial `A` with `deg A >= 2`, then:
   1. `deg A = 2` and `deg Gtilde = 1`,
   2. `A(X) = c X^2 + d` for some `c ≠ 0, d ∈ ℝ`,
@@ -506,13 +509,12 @@ private lemma coeff_finset_sum {ι : Type*} [DecidableEq ι] (s : Finset ι)
 noncomputable def oddPart (F : Polynomial ℝ) : Polynomial ℝ :=
   C (1 / 2 : ℝ) * (F - F.comp (-X))
 
-/-- **Exact Odd-Perturbation Basis Dimension & Center-Focus Count `k_max(n) = ⌊(n - 1)/2⌋`.**
+/-- **Exact Odd-Part Monomial Basis Decomposition (`⌊(n + 1)/2⌋` and `⌊(n - 1)/2⌋`).**
 For any degree `n >= 1` and any polynomial `F` with `deg F <= n`:
-  1. `oddPart F` lies in the `⌊(n + 1)/2⌋`-dimensional span of `{X, X^3, ..., X^{2⌊(n-1)/2⌋+1}}`
-     (controlling first-order reversible Melnikov perturbations around any even center `F_0`).
-  2. When the origin is a linear center (`F.coeff 1 = 0`), `oddPart F` lies in the
-     `k_max(n) = ⌊(n - 1)/2⌋`-dimensional span of `{X^3, X^5, ..., X^{2⌊(n-1)/2⌋+1}}`
-     (matching `k_max(6) = 2`, `k_max(7) = 3`, `k_max(8) = 3`, `k_max(9) = 4`). -/
+  1. `oddPart F` equals the explicit linear combination of the `⌊(n + 1)/2⌋` odd monomials
+     `{X, X^3, ..., X^{2⌊(n-1)/2⌋+1}}`.
+  2. When `F.coeff 1 = 0`, `oddPart F` drops to the `⌊(n - 1)/2⌋` nonlinear odd monomials
+     `{X^3, X^5, ..., X^{2⌊(n-1)/2⌋+1}}` (giving `2, 3, 3, 4` monomials for `n = 6, 7, 8, 9`). -/
 theorem lienard_odd_part_basis_bounds (n : ℕ) (hn : 1 ≤ n) (F : Polynomial ℝ)
     (hdeg : F.natDegree ≤ n) :
     oddPart F =

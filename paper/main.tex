@@ -16,7 +16,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={Certified Explicit Limit Cycles and Algebraic Obstructions for Smale's 13th Problem},
+  pdftitle={Certified Explicit Limit Cycles and Formalized Algebraic Structure for Smale's 13th Problem},
   pdfauthor={Ivan Besevic}
 }
 
@@ -29,8 +29,8 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 
-\title{\textbf{Certified Explicit Limit Cycles and Algebraic Obstructions for Smale's 13th Problem}\\[4pt]
-\large Exact Dyadic-Rational Classical Polynomial Li\'enard Witnesses ($n = 6, 7, 8, 9$), Standalone Outward-Rounded Interval Verification, and Pure-Kernel Lean~4 Proofs}
+\title{\textbf{Certified Explicit Limit Cycles and Formalized Algebraic Structure for Smale's 13th Problem}\\[4pt]
+\large Concrete Exact Dyadic-Rational Classical Polynomial Li\'enard Witnesses ($n = 6, 7, 8, 9$), Standalone Outward-Rounded Interval Verification, and Pure-Kernel Lean~4 Proofs}
 
 \author{Ivan Besevic\\
 \small Independent Researcher\\
@@ -47,14 +47,14 @@ Smale's 13th problem asks for a uniform polynomial bound on the maximal number $
 \[
   \ddot{x} + f(x)\dot{x} + x = 0 \quad \Longleftrightarrow \quad \dot{x} = y - F(x), \quad \dot{y} = -x, \qquad F(x) = \sum_{k=1}^{n} a_k x^k, \quad \deg F = n.
 \]
-While asymptotic singular-perturbation constructions establish existence bounds such as $L(n) \ge n - 2$ in the slow--fast limit $\varepsilon \to 0$, explicit finite-amplitude polynomial witnesses with rigorous computer-assisted certificates remain scarce beyond low degrees. In this note we provide two complementary contributions:
+While asymptotic singular-perturbation constructions establish existence bounds such as $L(n) \ge n - 2$ in the slow--fast limit $\varepsilon \to 0$, concrete explicit polynomial witnesses with fixed rational coefficients and rigorous computer-assisted certificates remain scarce beyond low degrees. In this note we provide two complementary contributions:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Twenty certified explicit finite-amplitude limit cycles across degrees $6, 7, 8, 9$:} We exhibit four explicit, exact dyadic-rational classical polynomial Li\'enard systems $F_6, F_7, F_8, F_9 \in \Q[x]$ independently certified in outward-rounded arbitrary-precision interval arithmetic (\texttt{mpmath.iv}) to support
+  \item \textbf{Twenty certified explicit limit cycles across degrees $6, 7, 8, 9$:} We exhibit four concrete, explicit, exact dyadic-rational classical polynomial Li\'enard systems $F_6, F_7, F_8, F_9 \in \Q[x]$ independently certified in outward-rounded arbitrary-precision interval arithmetic (\texttt{mpmath.iv}) to support
   \[
     L(9) \ge 6, \qquad L(8) \ge 5, \qquad L(7) \ge 5, \qquad L(6) \ge 4
   \]
-  --- a total of \textbf{20/20 strictly hyperbolic, minimal-period, pairwise-disjoint limit cycles} across all $15 + 10 + 10 + 6 = 41$ intra-system orbit pairs.
-  \item \textbf{Formalized algebraic structural obstructions for $g(x) = x$:} Using pure-kernel Lean~4.36.0 (strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), we formalize the exact degrees, unique equilibrium $(0, 0)$, repelling focus linearization at $(0, 0)$ for all four witnesses, the reversibility equivalence ($F$ even iff all odd coefficients vanish), the \emph{Christopher composition-center obstruction} proving that no non-even composition center $F = \tilde{F} \circ A$, $\frac{1}{2}x^2 = \tilde{G} \circ A$ ($\deg A \ge 2$) exists when $g(x) = x$, and the exact odd-perturbation basis counts underlying the center--focus Lyapunov ceiling $k_{\max}(n) = \lfloor (n-1)/2 \rfloor$ and the near-reversible first-order Melnikov ceiling $\lfloor (n-1)/2 \rfloor + 2$.
+  --- a total of \textbf{20/20 strictly hyperbolic, minimal-period, pairwise-disjoint limit cycles} across all $15 + 10 + 10 + 6 = 41$ intra-system orbit pairs. On $F_9$, the two innermost cycles \texttt{C1} and \texttt{C2} ($y_0 \approx 0.0170, 0.0572$, $|\rho - 1| \approx 10^{-10}$, $a_1 \approx -1.97 \times 10^{-11}$) are near-degenerate weak-focus / small-amplitude cycles certified at $48$-digit precision, while the outer cycles (\texttt{C3}--\texttt{C6} of $F_9$, with \texttt{C6} having $\rho - 1 \approx +367.7$, and the outer cycles of $F_8, F_7, F_6$) are macroscopic.
+  \item \textbf{Machine-checked Lean~4 formalizations for $g(x) = x$:} Using pure-kernel Lean~4.36.0 (strictly on standard axioms \nolinkurl{[propext, Classical.choice, Quot.sound]}), we formalize the exact degrees, unique equilibrium $(0, 0)$, repelling focus linearization at $(0, 0)$ for all four witnesses, the reversibility equivalence ($F$ even iff all odd coefficients vanish), the classical Cherkas--Christopher composition-center obstruction forcing $F$ even when $g(x) = x$, and the exact monomial basis decomposition of the odd part $F_{\mathrm{odd}}$ ($\lfloor (n+1)/2 \rfloor$ odd monomials, dropping to $\lfloor (n-1)/2 \rfloor$ when $a_1 = 0$).
 \end{enumerate}
 \end{abstract}
 
@@ -67,17 +67,19 @@ In his 1998 list of mathematical problems for the 21st century~\cite{Smale1998},
 \end{equation}
 as a natural testing ground for Hilbert's 16th problem, asking for a polynomial upper bound on the maximal number $L(n)$ of limit cycles of~\eqref{eq:lienard}.
 
-For decades, the famous Lins--de Melo--Pugh conjecture~\cite{LinsDeMeloPugh1977} posited $L(n) = \lfloor (n-1)/2 \rfloor$. This conjecture holds for $n = 3$ ($L(3) = 1$) and $n = 4$ ($L(4) = 1$, Li--Llibre~\cite{LiLlibre2012}), and is matched by small-amplitude Hopf / center--focus bifurcations around $(0, 0)$, which produce at most $\lfloor (n-1)/2 \rfloor$ limit cycles (Blows--Lloyd~\cite{BlowsLloyd1984}, Christopher--Lynch~\cite{ChristopherLynch1999}). However, Dumortier, Panazzolo, and Roussarie~\cite{DumortierPanazzoloRoussarie2007} disproved the conjecture at $n = 7$ by showing $L(7) \ge 4$ via slow--fast canard mechanisms; De Maesschalck and Dumortier~\cite{DeMaesschalckDumortier2011} subsequently established $L(6) \ge 3$ and asymptotic lower bounds $L(n) \ge n - 2$ for $n \ge 6$ (see also Huzak~\cite{Huzak2018} and De Maesschalck--Huzak~\cite{DeMaesschalckHuzak2015} for refined slow--fast asymptotic bounds in the $\varepsilon \to 0$ regime).
+For decades, the famous Lins--de Melo--Pugh conjecture~\cite{LinsDeMeloPugh1977} posited $L(n) = \lfloor (n-1)/2 \rfloor$. This conjecture holds for $n = 3$ ($L(3) = 1$) and $n = 4$ ($L(4) = 1$, Li--Llibre~\cite{LiLlibre2012}), and is matched by small-amplitude Hopf / center--focus bifurcations around $(0, 0)$, which produce at most $\lfloor (n-1)/2 \rfloor$ limit cycles (Blows--Lloyd~\cite{BlowsLloyd1984}, Christopher--Lynch~\cite{ChristopherLynch1999}). However, Dumortier, Panazzolo, and Roussarie~\cite{DumortierPanazzoloRoussarie2007} disproved the conjecture at $n = 7$ by showing $L(7) \ge 4$ via slow--fast canard mechanisms; De Maesschalck and Dumortier~\cite{DeMaesschalckDumortier2011} subsequently proved $L(n) \ge \lfloor (n-1)/2 \rfloor + 2$ for $n \ge 6$ (in particular $L(6) \ge 4$), and later slow--fast asymptotic constructions established lower bounds up to $L(n) \ge n - 2$ in the $\varepsilon \to 0$ regime (see also De Maesschalck--Huzak~\cite{DeMaesschalckHuzak2015} and Huzak~\cite{Huzak2018}).
 
-\begin{remark}[Honest Framing Relative to Asymptotic Literature]
-We do \emph{not} claim to improve upon asymptotic slow--fast existence bounds such as $L(n) \ge n - 2$ (which yield $L(9) \ge 7$ and $L(8) \ge 6$ as $\varepsilon \to 0$). Instead, our contribution is twofold:
+\begin{remark}[Honest Framing: Concrete Witnesses, Amplitude Regimes, and Companion Overlap]
+\label{rem:framing}
+We state three boundaries of our contribution explicitly:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item We exhibit \textbf{explicit, concrete, finite-amplitude exact dyadic-rational classical Li\'enard systems} for degrees $n \in \{6, 7, 8, 9\}$ and independently certify all $20$ limit cycles ($L(9) \ge 6$, $L(8) \ge 5$, $L(7) \ge 5$, $L(6) \ge 4$) in outward-rounded arbitrary-precision interval arithmetic with zero asymptotic $\varepsilon \to 0$ gaps.
-  \item We give a \textbf{machine-checked algebraic explanation in Lean~4} of why classical Li\'enard systems ($g(x) = x$) admit no non-even Christopher composition centers, capping center--focus cyclicity at $k_{\max}(n) = \lfloor (n-1)/2 \rfloor$ and near-reversible first-order Melnikov unfoldings at $\lfloor (n-1)/2 \rfloor + 2$ --- the exact count realized by our four certified witnesses ($4, 5, 5, 6$ for $n = 6, 7, 8, 9$).
+  \item \textbf{Concrete numerical witnesses vs.\ asymptotic bounds:} We do \emph{not} claim to improve upon asymptotic slow--fast existence bounds such as $L(n) \ge n - 2$ (which yield $L(9) \ge 7$ and $L(8) \ge 6$ as $\varepsilon \to 0$). Instead, we exhibit \textbf{concrete, explicit, exact dyadic-rational classical Li\'enard systems} with fixed coefficients for $n \in \{6, 7, 8, 9\}$ and independently certify all $20$ limit cycles ($L(9) \ge 6$, $L(8) \ge 5$, $L(7) \ge 5$, $L(6) \ge 4$) in outward-rounded arbitrary-precision interval arithmetic with zero asymptotic $\varepsilon \to 0$ gaps.
+  \item \textbf{Small-amplitude weak-focus vs.\ macroscopic cycles:} Concrete explicit coefficients do not imply that every orbit has macroscopic amplitude. Specifically, on $F_9$ ($a_1 \approx -1.97 \times 10^{-11}$), the two innermost cycles \texttt{C1} ($y_0 \approx 0.0170$, $\rho - 1 \approx -1.09 \times 10^{-10}$) and \texttt{C2} ($y_0 \approx 0.0572$, $\rho - 1 \approx +9.20 \times 10^{-10}$) are \textbf{near-degenerate weak-focus / small-amplitude cycles} requiring $48$-digit interval precision, whereas \texttt{C3}--\texttt{C6} of $F_9$ (with \texttt{C6} at $y_0 \approx 4.99$ and $\rho - 1 \approx +367.7$) and the outer cycles of $F_8, F_7, F_6$ are macroscopic (\texttt{C1} of $F_7$ and $F_6$ are likewise small-amplitude inner cycles around $(0,0)$).
+  \item \textbf{Cross-reference to companion repository:} Explicit certified witnesses for $L(6) \ge 4$ and $L(7) \ge 5$ also appear in our companion repository~\cite{Besevic2026Hilbert16} (\nolinkurl{github.com/ivan-fr/hilbert16-certified-cycles}, Zenodo \nolinkurl{10.5281/zenodo.24899668}, HexagonMath \nolinkurl{hexagon:2612.00558}) using \textbf{distinct polynomials} within a broader Hilbert's 16th problem collection. The present repository isolates the classical Li\'enard ($g(x) = x$) family, adds dedicated Lean~4.36.0 formalizations of its algebraic structure, and extends explicit certified witnesses to degrees $8$ and $9$ ($L(8) \ge 5$ and $L(9) \ge 6$).
 \end{enumerate}
 \end{remark}
 
-\section{Algebraic Structural Obstructions for Classical Li\'enard Systems}
+\section{Formalized Classical Algebraic Structure for $g(x) = x$}
 
 Consider~\eqref{eq:lienard} with restoring force $g(x) = x$ and potential $G(x) = \int_0^x g(s)\,ds = \frac{1}{2}x^2$. Every theorem in this section is formalized and verified in pure-kernel Lean~4.36.0 in \texttt{lean/Smale13/System.lean}.
 
@@ -89,43 +91,47 @@ Let $F \in \R[x]$ satisfy $F(0) = 0$.
 \end{enumerate}
 \end{theorem}
 
-In generalized Li\'enard systems $\dot{x} = y - F(x)$, $\dot{y} = -g(x)$ with $\deg g \ge 2$, Christopher's composition condition~\cite{Christopher1999} produces rich families of non-even polynomial centers $F = \tilde{F} \circ A$, $G = \tilde{G} \circ A$ (with $\deg A \ge 2$) from which high-multiplicity limit cycles can bifurcate. When $g(x) = x$, this entire mechanism collapses algebraically:
+In generalized Li\'enard systems $\dot{x} = y - F(x)$, $\dot{y} = -g(x)$ with $\deg g \ge 2$, the composition condition (Cherkas~\cite{Cherkas1972}; Christopher~\cite{Christopher1999}) produces rich families of non-even polynomial centers $F = \tilde{F} \circ A$, $G = \tilde{G} \circ A$ (with $\deg A \ge 2$). When $g(x) = x$, it is a classical elementary algebraic fact (Cherkas~\cite{Cherkas1972}, Christopher~\cite{Christopher1999}) that any such composition factorization forces $F$ to be even. Our contribution in Theorem~\ref{thm:comp-obstruction} is strictly a clean, self-contained, zero-\texttt{sorry} Lean~4.36.0 formalization of this classical fact (\texttt{classical\_lienard\_composition\_obstruction}, \texttt{lienard\_reversible\_iff\_even}), rather than a new algebraic discovery.
 
-\begin{theorem}[Christopher Composition-Center Obstruction for $g(x) = x$]
+\begin{theorem}[Classical Composition-Center Obstruction for $g(x) = x$~\cite{Cherkas1972,Christopher1999}]
+\label{thm:comp-obstruction}
 Let $F, A, \tilde{F}, \tilde{G} \in \R[x]$ satisfy $\deg A \ge 2$, $F = \tilde{F} \circ A$, and $\tilde{G} \circ A = \frac{1}{2}x^2$. Then:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item $\deg A = 2$ and $\deg \tilde{G} = 1$;
   \item there exist $c \ne 0$ and $d \in \R$ such that $A(x) = c x^2 + d$;
   \item $F$ is strictly even ($F(-x) = F(x)$ for all $x \in \R$), i.e.\ $a_{2k+1} = 0$ for every $k \ge 0$.
 \end{enumerate}
-Consequently, no non-even Christopher composition center exists for classical polynomial Li\'enard systems.
+Consequently, no non-even composition center exists for classical polynomial Li\'enard systems.
 \end{theorem}
 
 \begin{proof}
 Over the integral domain $\R$, polynomial composition satisfies $\deg(\tilde{G} \circ A) = (\deg \tilde{G})(\deg A) = 2$. Since $\deg A \ge 2$, this forces $\deg A = 2$ and $\deg \tilde{G} = 1$, so $\tilde{G}(u) = b u + a$ with $b \ne 0$. Comparing the $x^1$ coefficient of $b A(x) + a = \frac{1}{2}x^2$ gives $b A_1 = 0$, hence $A_1 = 0$ and $A(x) = c x^2 + d$ with $c = A_2 \ne 0$. Thus $A(-x) = A(x)$, whence $F(-x) = \tilde{F}(A(-x)) = \tilde{F}(A(x)) = F(x)$.
 \end{proof}
 
-\begin{theorem}[Odd-Perturbation Dimension and Structural Ceilings]
-For any degree $n \ge 1$ and any $F \in \R[x]$ with $\deg F \le n$, the odd part $F_{\mathrm{odd}}(x) = \frac{1}{2}(F(x) - F(-x))$ satisfies
+\begin{theorem}[Exact Odd-Part Monomial Basis Decomposition]
+\label{thm:odd-basis}
+For any degree $n \ge 1$ and any $F \in \R[x]$ with $\deg F \le n$, the odd part $F_{\mathrm{odd}}(x) = \frac{1}{2}(F(x) - F(-x))$ admits the exact monomial basis decomposition
 \[
   F_{\mathrm{odd}}(x) = \sum_{j=0}^{\lfloor (n-1)/2 \rfloor} a_{2j+1} x^{2j+1},
 \]
-spanning a space of exact dimension $\lfloor (n+1)/2 \rfloor = \lfloor (n-1)/2 \rfloor + 1$. When $a_1 = 0$ (linear center at the origin), the nonlinear odd perturbation space has exact dimension
-\[
-  k_{\max}(n) = \left\lfloor \frac{n - 1}{2} \right\rfloor.
-\]
+spanning a subspace of exact dimension $\lfloor (n+1)/2 \rfloor = \lfloor (n-1)/2 \rfloor + 1$. When $a_1 = 0$ (linear center at the origin), $F_{\mathrm{odd}}$ lies in the $\lfloor (n-1)/2 \rfloor$-dimensional span of $\{x^3, x^5, \dots, x^{2\lfloor(n-1)/2\rfloor+1}\}$.
 \end{theorem}
 
-The structural consequences for degrees $n = 6, 7, 8, 9$ are summarized in Table~\ref{tab:obstructions}. Around a reversible even center $F_0(x)$ of degree $\le n$, odd perturbations span $\lfloor (n+1)/2 \rfloor$ first-order Melnikov integrals $\{I_1, I_3, \dots, I_{2\lfloor(n-1)/2\rfloor+1}\}$; by positioning $F_0(x)$ with non-Chebyshev double-bulge / multi-valley geometry, non-canard finite-amplitude unfoldings realize up to $\lfloor (n-1)/2 \rfloor + 2$ simple zeros, precisely matching our four certified witnesses. Exceeding $\lfloor (n-1)/2 \rfloor + 2$ in classical Li\'enard systems therefore requires breaking out of the near-reversible Melnikov regime into exponentially stiff singular-perturbation canards ($\varepsilon \to 0$).
+\begin{remark}[Lean-Proved Basis Dimensions vs.\ Empirical $\lfloor (n-1)/2 \rfloor + 2$ Benchmark]
+\label{rem:benchmark}
+Theorem~\ref{thm:odd-basis} (\texttt{lienard\_odd\_part\_basis\_bounds} in Lean~4) establishes \emph{only} the exact monomial basis counts $\lfloor (n+1)/2 \rfloor$ and $\lfloor (n-1)/2 \rfloor$ of $F_{\mathrm{odd}}$ (the latter matching the classical small-amplitude weak-focus / Lyapunov bound $k_{\max}(n) = \lfloor (n-1)/2 \rfloor$ of~\cite{BlowsLloyd1984,ChristopherLynch1999}). The higher count $\lfloor (n-1)/2 \rfloor + 2$ realized by our four explicit witnesses ($4, 5, 5, 6$ for $n = 6, 7, 8, 9$, matching the De Maesschalck--Dumortier lower bound~\cite{DeMaesschalckDumortier2011} for $n \ge 6$) is an \textbf{empirical / heuristic benchmark} observed for our non-canard weak-focus plus double-bulge unfoldings around reversible even centers. It is \emph{not} a proved upper bound on non-canard or near-reversible classical Li\'enard systems, and we do not claim a proof that exceeding $\lfloor (n-1)/2 \rfloor + 2$ mathematically requires slow--fast canards.
+\end{remark}
 
 \begin{table}[ht]
 \centering
-\caption{Algebraic structural counts vs.\ explicitly certified finite-amplitude classical Li\'enard witnesses.}
+\caption{Lean-proved odd-part monomial basis dimensions vs.\ the empirical $\lfloor (n-1)/2 \rfloor + 2$ benchmark realized by our four certified classical Li\'enard witnesses.}
 \label{tab:obstructions}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-Degree $n$ & Non-even comp.\ centers & $k_{\max}(n) = \lfloor\frac{n-1}{2}\rfloor$ & Odd Melnikov dim.\ $\lfloor\frac{n+1}{2}\rfloor$ & Ceiling $\lfloor\frac{n-1}{2}\rfloor + 2$ & Certified here \\
+$n$ & Non-even comp.\ & Odd basis ($a_1=0$) & Odd basis dim.\ & Empirical benchmark & Certified here \\
+ & (Thm.~\ref{thm:comp-obstruction}) & $\lfloor(n-1)/2\rfloor$ (Thm.~\ref{thm:odd-basis}) & $\lfloor(n+1)/2\rfloor$ (Thm.~\ref{thm:odd-basis}) & $\lfloor(n-1)/2\rfloor + 2$ (Rem.~\ref{rem:benchmark}) & (explicit witness) \\
 \midrule
 $6$ & None ($g(x)=x$) & $2$ & $3$ & $4$ & $\mathbf{4}$ ($L(6) \ge 4$) \\
 $7$ & None ($g(x)=x$) & $3$ & $4$ & $5$ & $\mathbf{5}$ ($L(7) \ge 5$) \\
@@ -152,7 +158,8 @@ Let $F_6, F_7, F_8, F_9 \in \Q[x]$ be the four exact dyadic-rational polynomials
 \centering
 \caption{Exact dyadic-rational coefficients $a_k = m_k \cdot 2^{e_k}$ of $F_n(x) = \sum_{k=1}^{n} a_k x^k$ for $n = 6, 7, 8, 9$.}
 \label{tab:coeffs}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rllll@{}}
 \toprule
 $k$ & $F_6$ ($L(6) \ge 4$) & $F_7$ ($L(7) \ge 5$) & $F_8$ ($L(8) \ge 5$) & $F_9$ ($L(9) \ge 6$) \\
@@ -172,7 +179,7 @@ $9$ & --- & --- & --- & $-8800442024547213 \cdot 2^{-63}$ \\
 
 \begin{table}[ht]
 \centering
-\caption{All 20 certified strictly hyperbolic limit cycles crossing the Poincar\'e section $\{x = 0, y > 0\}$ across degrees $9, 8, 7, 6$. Every cycle is independently certified by \texttt{verifier/verify\_smale13.py} in outward-rounded \texttt{mpmath.iv} with Krawczyk contraction $q < 1$, strict Floquet hyperbolicity $1 \notin [\rho_{\mathrm{lo}}, \rho_{\mathrm{hi}}]$, minimal period, and strict pairwise disjointness across all $41/41$ intra-system pairs. In all four systems, the repelling origin focus $(0,0)$ is surrounded by strictly alternating $\text{S} \subset \text{U} \subset \text{S} \subset \cdots$ cycles.}
+\caption{All 20 certified strictly hyperbolic limit cycles crossing the Poincar\'e section $\{x = 0, y > 0\}$ across degrees $9, 8, 7, 6$. Every cycle is independently certified by \texttt{verifier/verify\_smale13.py} in outward-rounded \texttt{mpmath.iv} ($48$~dps for $F_9$ \texttt{C1}--\texttt{C2}, $40$~dps for all other cycles) with Krawczyk contraction $q < 1$, strict Floquet hyperbolicity $1 \notin [\rho_{\mathrm{lo}}, \rho_{\mathrm{hi}}]$, minimal period, and strict pairwise disjointness across all $41/41$ intra-system pairs. Note that $F_9$ \texttt{C1}--\texttt{C2} are small-amplitude weak-focus cycles ($|\rho - 1| \approx 10^{-10}$), while $F_9$ \texttt{C3}--\texttt{C6} and the outer cycles of $F_8, F_7, F_6$ are macroscopic.}
 \label{tab:cycles}
 \footnotesize
 \begin{tabular}{@{}llrrrc@{}}
@@ -206,24 +213,32 @@ $F_6$ ($L(6) \ge 4$) & \texttt{C4} & $3.3368225751$ & $15.4814854$ & $+1.990 \ti
 \end{tabular}
 \end{table}
 
-\section{Independent Verification Architecture and Honest Audit Boundary}
+\section{Independent Verification Architecture, Runtimes, and Audit Boundary}
 
 To make every claim independently auditable and reproducible, verification is separated into two transparent layers archived at \nolinkurl{https://github.com/ivan-fr/smale13-lienard-cycles} and executed continuously on GitHub Actions CI:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Pure-kernel Lean~4.36.0 (\texttt{lean/}):} Proves exact degrees (\nolinkurl{lienard_exact_degrees}), unique equilibrium $(0, 0)$ (\nolinkurl{lienard_unique_equilibrium}, \nolinkurl{lienard_four_systems_unique_equilibrium}), exact analytic partial derivatives (\nolinkurl{lienard_hasDerivAt}), repelling origin foci for all four witnesses (\nolinkurl{lienard_four_systems_origin_repelling}), reversibility iff even (\nolinkurl{lienard_reversible_iff_even}), the Christopher composition-center obstruction (\nolinkurl{classical_lienard_composition_obstruction}), the odd-perturbation basis dimension bounds (\nolinkurl{lienard_odd_part_basis_bounds}), and the general-dimension Krawczyk--Banach existence, uniqueness, and nonsingularity theorem (\nolinkurl{krawczyk_exists_unique_regular_zero}). All nine master theorems depend strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide}. Lean does \emph{not} execute the ODE interval integrator.
+  \item \textbf{Pure-kernel Lean~4.36.0 (\texttt{lean/}):} Proves exact degrees (\nolinkurl{lienard_exact_degrees}), unique equilibrium $(0, 0)$ (\nolinkurl{lienard_unique_equilibrium}, \nolinkurl{lienard_four_systems_unique_equilibrium}), exact analytic partial derivatives (\nolinkurl{lienard_hasDerivAt}), repelling origin foci for all four witnesses (\nolinkurl{lienard_four_systems_origin_repelling}), reversibility iff even (\nolinkurl{lienard_reversible_iff_even}), the classical Cherkas--Christopher composition-center obstruction (\nolinkurl{classical_lienard_composition_obstruction}), the exact odd-part monomial basis decomposition (\nolinkurl{lienard_odd_part_basis_bounds}), and the general-dimension Krawczyk--Banach existence, uniqueness, and nonsingularity theorem (\nolinkurl{krawczyk_exists_unique_regular_zero}). All nine master theorems depend strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide}. Lean does \emph{not} execute the ODE interval integrator.
   \item \textbf{Standalone pure-Python \texttt{mpmath.iv} verifier (\texttt{verifier/verify\_smale13.py}):} Cross-checks exact dyadic equality between $F_n$ and $(P, Q)$ in \texttt{data/smale13\_systems.json}, then certifies all 20 periodic orbits via outward-rounded arbitrary-precision ($40$--$48$ decimal digits) Taylor--Lohner QR multi-shooting with Picard--Lindel\"of a priori enclosures, Krawczyk contraction $q < 1$, Liouville Floquet strict hyperbolicity, minimal-period exclusion via monotonic departure/arrival windows and interior tube separation, and pairwise disjointness across all $41/41$ intra-system orbit pairs ($\binom{6}{2} + \binom{5}{2} + \binom{5}{2} + \binom{4}{2} = 41$).
 \end{enumerate}
 
+\paragraph{Practical Runtimes and Reproduction.}
+On GitHub Actions CI (\texttt{ubuntu-latest}), the full 23-job workflow --- comprising the Lean~4.36.0 build and axiom audit ($\approx 1.7\text{ min}$), 20 parallel \texttt{mpmath.iv} cycle jobs (ranging from $10$--$21\text{ s}$ for short inner cycles such as $F_7$ \texttt{C1} and $F_9$ \texttt{C1}--\texttt{C2} up to $\approx 15.4\text{ min}$ for the strongly hyperbolic outer cycle $F_9$ \texttt{C6}), the $41/41$ pairwise disjointness audit ($\approx 3.1\text{ min}$), and the Tectonic PDF build ($\approx 2\text{ min}$) --- completes in $\approx 16$--$19\text{ min}$ wall-clock time. Locally on a 4-core workstation, full certification via \texttt{python3 verifier/verify\_smale13.py --workers 4} takes $\approx 30$--$40\text{ min}$ wall-clock time, whereas single-cycle spot checks (e.g.\ \texttt{--system deg9 --cycle C1}) finish in $15$--$20\text{ s}$.
+
 \section*{Acknowledgments}
 
-The author gratefully acknowledges \textbf{Google Gemini Neon} for AI research collaboration on algebraic obstruction analysis, numerical continuation, and independent verification workflow engineering.
+The author gratefully acknowledges \textbf{Google Gemini Neon} for AI research collaboration on algebraic structure formalization, numerical continuation, and independent verification workflow engineering.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
 
 \bibitem{Smale1998}
 S.~Smale,
 \emph{Mathematical problems for the next century},
 Math.\ Intelligencer \textbf{20} (1998), no.~2, 7--15.
+
+\bibitem{Cherkas1972}
+L.~A.~Cherkas,
+\emph{On the conditions for a center for certain equations of the form $yy' = P(x) + Q(x)y + R(x)y^2$},
+Differ.\ Uravn.\ \textbf{8} (1972), 1435--1439 (Russian); English transl., Differential Equations \textbf{8} (1972), 1104--1107.
 
 \bibitem{LinsDeMeloPugh1977}
 A.~Lins, W.~de Melo, and C.~C.~Pugh,
@@ -269,6 +284,12 @@ J.\ Dynam.\ Differential Equations \textbf{27} (2015), 177--185.
 R.~Huzak,
 \emph{Canard explosion in generalized Li\'enard systems},
 J.\ Differential Equations \textbf{265} (2018), 3133--3153.
+
+\bibitem{Besevic2026Hilbert16}
+I.~Besevic,
+\emph{Certified explicit limit cycles for Hilbert's 16th problem},
+GitHub repository \nolinkurl{https://github.com/ivan-fr/hilbert16-certified-cycles},
+Zenodo DOI \texttt{10.5281/zenodo.24899668}, HexagonMath \texttt{hexagon:2612.00558} (2026).
 
 \end{thebibliography}
 
