@@ -325,8 +325,7 @@ private lemma poly_eq_zero_of_eval_eq_zero (p : Polynomial ℝ)
     (h : ∀ x : ℝ, p.eval x = 0) : p = 0 := by
   by_contra hp
   set d := p.natDegree
-  have hcd : p.coeff d ≠ 0 := by
-    simpa [d, leadingCoeff] using leadingCoeff_ne_zero.mpr hp
+  have hcd : p.coeff d ≠ 0 := leadingCoeff_ne_zero.mpr hp
   by_cases hd : d = 0
   · have h0 := h 0
     rw [Polynomial.eval_eq_sum_range] at h0
@@ -539,7 +538,9 @@ theorem lienard_odd_part_basis_bounds (n : ℕ) (hn : 1 ≤ n) (F : Polynomial �
           (if k + k = 2 * j + 1 then F.coeff (2 * j + 1) else 0) = 0 := by
         apply Finset.sum_eq_zero
         intro j _
-        rw [if_neg (by omega)]
+        split_ifs
+        · omega
+        · rfl
       rw [hsum0]
       ring
     · subst hk
@@ -553,7 +554,9 @@ theorem lienard_odd_part_basis_bounds (n : ℕ) (hn : 1 ≤ n) (F : Polynomial �
       · rw [Finset.sum_eq_single k]
         · simp
         · intro j _ hjk
-          rw [if_neg (by omega)]
+          split_ifs
+          · omega
+          · rfl
         · intro hnot
           exact False.elim (hnot (Finset.mem_range.mpr hk_lt))
       · have hgt : F.natDegree < 2 * k + 1 := by omega
@@ -562,7 +565,9 @@ theorem lienard_odd_part_basis_bounds (n : ℕ) (hn : 1 ≤ n) (F : Polynomial �
         apply Finset.sum_eq_zero
         intro j hj
         have hj_lt := Finset.mem_range.mp hj
-        rw [if_neg (by omega)]
+        split_ifs
+        · omega
+        · rfl
   refine ⟨hfull, ?_⟩
   intro hc1
   rw [hfull]
