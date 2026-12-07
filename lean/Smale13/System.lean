@@ -98,68 +98,76 @@ private lemma natDegree_add_le_of_le {p q : Polynomial ℝ} {n : ℕ}
     (hp : p.natDegree ≤ n) (hq : q.natDegree ≤ n) : (p + q).natDegree ≤ n :=
   le_trans (natDegree_add_le p q) (max_le hp hq)
 
+private lemma natDegree_add_C_mul_X_pow_le {p : Polynomial ℝ} {c : ℝ} {k n : ℕ}
+    (hp : p.natDegree ≤ n) (hk : k ≤ n) : (p + C c * X ^ k).natDegree ≤ n :=
+  natDegree_add_le_of_le hp (natDegree_C_mul_X_pow_le_of_le c hk)
+
+private lemma F6_natDegree : F6.natDegree = 6 := by
+  have hle : F6.natDegree ≤ 6 := by
+    unfold F6
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    exact natDegree_C_mul_X_le_of_le _ (by decide)
+  refine le_antisymm hle (le_natDegree_of_ne_zero ?_)
+  have hc : F6.coeff 6 = a6_6 := by
+    unfold F6; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
+  rw [hc]; unfold a6_6; norm_num
+
+private lemma F7_natDegree : F7.natDegree = 7 := by
+  have hle : F7.natDegree ≤ 7 := by
+    unfold F7
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    exact natDegree_C_mul_X_le_of_le _ (by decide)
+  refine le_antisymm hle (le_natDegree_of_ne_zero ?_)
+  have hc : F7.coeff 7 = a7_7 := by
+    unfold F7; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
+  rw [hc]; unfold a7_7; norm_num
+
+private lemma F8_natDegree : F8.natDegree = 8 := by
+  have hle : F8.natDegree ≤ 8 := by
+    unfold F8
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    exact natDegree_C_mul_X_le_of_le _ (by decide)
+  refine le_antisymm hle (le_natDegree_of_ne_zero ?_)
+  have hc : F8.coeff 8 = a8_8 := by
+    unfold F8; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
+  rw [hc]; unfold a8_8; norm_num
+
+private lemma F9_natDegree : F9.natDegree = 9 := by
+  have hle : F9.natDegree ≤ 9 := by
+    unfold F9
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    apply natDegree_add_C_mul_X_pow_le _ (by decide)
+    exact natDegree_C_mul_X_le_of_le _ (by decide)
+  refine le_antisymm hle (le_natDegree_of_ne_zero ?_)
+  have hc : F9.coeff 9 = a9_9 := by
+    unfold F9; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
+  rw [hc]; unfold a9_9; norm_num
+
 /-- Exact polynomial degrees of all four certified classical Lienard witnesses. -/
 theorem lienard_exact_degrees :
-    F6.natDegree = 6 ∧ F7.natDegree = 7 ∧ F8.natDegree = 8 ∧ F9.natDegree = 9 := by
-  have h6_le : F6.natDegree ≤ 6 := by
-    unfold F6
-    repeat' apply natDegree_add_le_of_le
-    · exact natDegree_C_mul_X_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-  have h7_le : F7.natDegree ≤ 7 := by
-    unfold F7
-    repeat' apply natDegree_add_le_of_le
-    · exact natDegree_C_mul_X_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-  have h8_le : F8.natDegree ≤ 8 := by
-    unfold F8
-    repeat' apply natDegree_add_le_of_le
-    · exact natDegree_C_mul_X_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-  have h9_le : F9.natDegree ≤ 9 := by
-    unfold F9
-    repeat' apply natDegree_add_le_of_le
-    · exact natDegree_C_mul_X_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-    · exact natDegree_C_mul_X_pow_le_of_le _ (by decide)
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · refine le_antisymm h6_le (le_natDegree_of_ne_zero ?_)
-    have hc : F6.coeff 6 = a6_6 := by
-      unfold F6; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
-    rw [hc]; unfold a6_6; norm_num
-  · refine le_antisymm h7_le (le_natDegree_of_ne_zero ?_)
-    have hc : F7.coeff 7 = a7_7 := by
-      unfold F7; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
-    rw [hc]; unfold a7_7; norm_num
-  · refine le_antisymm h8_le (le_natDegree_of_ne_zero ?_)
-    have hc : F8.coeff 8 = a8_8 := by
-      unfold F8; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
-    rw [hc]; unfold a8_8; norm_num
-  · refine le_antisymm h9_le (le_natDegree_of_ne_zero ?_)
-    have hc : F9.coeff 9 = a9_9 := by
-      unfold F9; simp only [coeff_add, coeff_C_mul, coeff_X, coeff_X_pow]; norm_num
-    rw [hc]; unfold a9_9; norm_num
+    F6.natDegree = 6 ∧ F7.natDegree = 7 ∧ F8.natDegree = 8 ∧ F9.natDegree = 9 :=
+  ⟨F6_natDegree, F7_natDegree, F8_natDegree, F9_natDegree⟩
 
 /-! ### 3. Classical Lienard Vector Field, Unique Equilibrium, and Repelling Origin Focus -/
 
@@ -214,14 +222,20 @@ theorem lienard_hasDerivAt (F : Polynomial ℝ) (x y : ℝ) :
       intro k _
       exact (hasDerivAt_pow k x).const_mul (F.coeff k)
     exact hsum.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => by
+      dsimp only
       rw [Polynomial.eval_eq_sum_range])
   refine ⟨?_, ?_, ?_, ?_⟩
   · have hsub := (hasDerivAt_const x y).sub hF
-    simpa [lienardP] using hsub
+    rw [zero_sub] at hsub
+    exact hsub.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => by
+      simp only [lienardP, Pi.sub_apply])
   · have hsub := (hasDerivAt_id y).sub (hasDerivAt_const y (F.eval x))
-    simpa [lienardP] using hsub
-  · simpa [lienardQ] using (hasDerivAt_id x).neg
-  · simpa [lienardQ] using hasDerivAt_const y (-x)
+    rw [sub_zero] at hsub
+    exact hsub.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => by
+      simp only [lienardP, Pi.sub_apply, id_eq])
+  · exact (hasDerivAt_id x).neg.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => by
+      simp only [lienardQ, Pi.neg_apply, id_eq])
+  · exact hasDerivAt_const y (-x)
 
 private lemma polyDerivEval_zero (F : Polynomial ℝ) :
     polyDerivEval F 0 = F.coeff 1 := by
@@ -274,7 +288,7 @@ private lemma neg_X_pow (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, ih, pow_succ, pow_succ, C_mul]
+    rw [pow_succ, ih, pow_succ, pow_succ, C_mul, map_neg, map_one]
     ring
 
 private lemma coeff_comp_neg_X (F : Polynomial ℝ) (n : ℕ) :
@@ -318,7 +332,7 @@ private lemma poly_eq_zero_of_eval_eq_zero (p : Polynomial ℝ)
     rw [Polynomial.eval_eq_sum_range] at h0
     change ∑ k ∈ Finset.range (d + 1), p.coeff k * (0 : ℝ) ^ k = 0 at h0
     rw [hd] at h0
-    simp at h0
+    simp only [Nat.zero_add, Finset.range_one, Finset.sum_singleton, pow_zero, mul_one] at h0
     exact hcd (by simpa [hd] using h0)
   · have hcd_pos : 0 < |p.coeff d| := abs_pos.mpr hcd
     set M : ℝ := ∑ k ∈ Finset.range d, |p.coeff k|
@@ -369,16 +383,16 @@ coefficient of `F` vanishes. -/
 theorem lienard_reversible_iff_even (F : Polynomial ℝ) :
     (∀ x : ℝ, F.eval (-x) = F.eval x) ↔ (∀ k : ℕ, F.coeff (2 * k + 1) = 0) := by
   have hcomp_iff : F.comp (-X) = F ↔ ∀ k : ℕ, F.coeff (2 * k + 1) = 0 := by
-    rw [Polynomial.ext_iff]
     constructor
     · intro h k
-      have hk := h (2 * k + 1)
+      have hk := congrArg (fun p => p.coeff (2 * k + 1)) h
       rw [coeff_comp_neg_X] at hk
       have hneg : (-1 : ℝ) ^ (2 * k + 1) = -1 := by
         rw [pow_succ, pow_mul]; norm_num
       rw [hneg] at hk
       linarith
-    · intro h n
+    · intro h
+      ext n
       rw [coeff_comp_neg_X]
       rcases Nat.even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
       · subst hk
@@ -445,15 +459,15 @@ theorem classical_lienard_composition_obstruction
     | 1 => simp
     | n + 2 =>
       rw [coeff_eq_zero_of_natDegree_lt (by omega)]
-      simp [coeff_add, coeff_C_mul, coeff_X, coeff_C]
+      simp
   have hG_lin : C (Gtilde.coeff 1) * A + C (Gtilde.coeff 0) = C (1 / 2 : ℝ) * X ^ 2 := by
-    rw [hGt_eq, add_comp, mul_comp, C_comp, X_comp] at hG
+    rw [hGt_eq, add_comp, mul_comp, C_comp, C_comp, X_comp] at hG
     exact hG
   have hA_c1 : A.coeff 1 = 0 := by
     have hc1 := congrArg (fun p => p.coeff 1) hG_lin
     simp only [coeff_add, coeff_C_mul, coeff_C, coeff_X_pow] at hc1
     norm_num at hc1
-    exact (mul_eq_zero.mp hc1).resolve_left hGt_c1_ne
+    exact hc1.resolve_left hGt_c1_ne
   have hA_ne : A ≠ 0 := by
     intro h0; rw [h0, natDegree_zero] at hA2; omega
   have hA_c2_ne : A.coeff 2 ≠ 0 := by
@@ -467,9 +481,9 @@ theorem classical_lienard_composition_obstruction
     | 2 => simp
     | n + 3 =>
       rw [coeff_eq_zero_of_natDegree_lt (by omega)]
-      simp [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C]
+      simp
   have hA_even : A.comp (-X) = A := by
-    rw [hA_eq, add_comp, mul_comp, C_comp, X_pow_comp, neg_X_pow]
+    rw [hA_eq, add_comp, mul_comp, C_comp, C_comp, X_pow_comp, neg_X_pow]
     have hsq : (-1 : ℝ) ^ 2 = 1 := by norm_num
     rw [hsq, map_one, one_mul]
   have hF_comp : F.comp (-X) = F := by
@@ -481,6 +495,13 @@ theorem classical_lienard_composition_obstruction
   have hF_odd_zero : ∀ k : ℕ, F.coeff (2 * k + 1) = 0 :=
     (lienard_reversible_iff_even F).mp hF_even
   exact ⟨hA2, hGt1, ⟨A.coeff 2, A.coeff 0, hA_c2_ne, hA_eq⟩, hF_even, hF_odd_zero⟩
+
+private lemma coeff_finset_sum {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (f : ι → Polynomial ℝ) (m : ℕ) :
+    (∑ i ∈ s, f i).coeff m = ∑ i ∈ s, (f i).coeff m := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih => rw [Finset.sum_insert ha, coeff_add, ih, Finset.sum_insert ha]
 
 /-- Odd part of a polynomial `F`: `(1/2) (F(X) - F(-X))`. -/
 noncomputable def oddPart (F : Polynomial ℝ) : Polynomial ℝ :=
@@ -506,7 +527,7 @@ theorem lienard_odd_part_basis_bounds (n : ℕ) (hn : 1 ≤ n) (F : Polynomial �
         ∑ j ∈ Finset.range ((n + 1) / 2), C (F.coeff (2 * j + 1)) * X ^ (2 * j + 1) := by
     ext m
     unfold oddPart
-    rw [coeff_C_mul, coeff_sub, coeff_comp_neg_X, finset_sum_coeff]
+    rw [coeff_C_mul, coeff_sub, coeff_comp_neg_X, coeff_finset_sum]
     simp_rw [coeff_C_mul_X_pow]
     rcases Nat.even_or_odd m with ⟨k, hk⟩ | ⟨k, hk⟩
     · subst hk
