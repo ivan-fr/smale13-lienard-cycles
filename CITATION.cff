@@ -5,6 +5,7 @@ version: "1.0.0"
 date-released: "2026-12-07"
 license: "MIT"
 repository-code: "https://github.com/ivan-fr/smale13-lienard-cycles"
+doi: "10.5281/zenodo.24942925"
 authors:
   - family-names: "Besevic"
     given-names: "Ivan"

@@ -1,6 +1,8 @@
 # Certified Explicit Limit Cycles and Algebraic Obstructions for Smale's 13th Problem
 
 [![CI](https://github.com/ivan-fr/smale13-lienard-cycles/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/smale13-lienard-cycles/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24942925.svg)](https://doi.org/10.5281/zenodo.24942925)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-blue.svg)](paper/main.pdf)
 
 **Author:** Ivan Besevic (Independent Researcher — ORCID `0009-0004-4124-1465`)
 **AI Research Collaboration:** Crediting **Google Gemini Neon** for algebraic obstruction analysis, continuation strategy, and independent verification workflow assistance.
