@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these certified Lienard witnesses, verifier, or Lean 4 formalization, please cite them as below."
+title: "Certified Explicit Limit Cycles and Algebraic Obstructions for Smale's 13th Problem (Classical Polynomial Lienard Systems)"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: "MIT"
+repository-code: "https://github.com/ivan-fr/smale13-lienard-cycles"
+authors:
+  - family-names: "Besevic"
+    given-names: "Ivan"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0004-4124-1465"
+keywords:
+  - "Smale's 13th problem"
+  - "Lienard systems"
+  - "Limit cycles"
+  - "Interval arithmetic"
+  - "Krawczyk operator"
+  - "Lean 4"

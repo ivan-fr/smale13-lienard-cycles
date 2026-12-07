@@ -1,0 +1,11 @@
+import Smale13
+
+#print axioms Smale13.lienard_exact_degrees
+#print axioms Smale13.lienard_unique_equilibrium
+#print axioms Smale13.lienard_four_systems_unique_equilibrium
+#print axioms Smale13.lienard_hasDerivAt
+#print axioms Smale13.lienard_four_systems_origin_repelling
+#print axioms Smale13.lienard_reversible_iff_even
+#print axioms Smale13.classical_lienard_composition_obstruction
+#print axioms Smale13.lienard_odd_part_basis_bounds
+#print axioms Smale13.krawczyk_exists_unique_regular_zero

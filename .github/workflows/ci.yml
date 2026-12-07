@@ -1,0 +1,161 @@
+name: CI - Lean 4.36.0 Symbolic Proofs, Independent mpmath.iv 20-Cycle Verifier & Paper Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lean-verify:
+    name: Lean 4.36.0 Build, Hygiene & Strict Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache & build Smale13
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build
+      - name: Hygiene check (zero sorry, admit, native_decide, axiom, unsafe, partial)
+        working-directory: lean
+        run: |
+          python3 -c '
+          import glob, re, sys
+          def strip_lean_comments(s):
+              out, i, n, depth = [], 0, len(s), 0
+              while i < n:
+                  if depth == 0 and s[i:i+2] == "--":
+                      while i < n and s[i] != "\n":
+                          i += 1
+                  elif s[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and s[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                  elif depth == 0:
+                      out.append(s[i])
+                      i += 1
+                  else:
+                      if s[i] == "\n":
+                          out.append("\n")
+                      i += 1
+              return "".join(out)
+          files = ["Smale13.lean"] + sorted(glob.glob("Smale13/*.lean"))
+          pat = re.compile(r"\b(sorry|admit|native_decide|unsafe|partial)\b|^\s*axiom\b", re.M)
+          bad = []
+          for f in files:
+              code = strip_lean_comments(open(f, encoding="utf-8").read())
+              for m in pat.finditer(code):
+                  bad.append((f, m.group(0)))
+          if bad:
+              print("ERROR: forbidden Lean construct found:", bad)
+              sys.exit(1)
+          print(f"Hygiene check passed across {len(files)} files (0 forbidden constructs).")
+          '
+      - name: Strict axiom audit (9 master theorems)
+        working-directory: lean
+        run: |
+          OUT=$(lake env lean CheckAxioms.lean 2>&1)
+          echo "$OUT"
+          COUNT=$(echo "$OUT" | grep -c "depends on axioms:")
+          echo "Audited theorems: $COUNT"
+          if [ "$COUNT" -lt 9 ]; then
+            echo "ERROR: expected at least 9 audited theorems, got $COUNT"
+            exit 1
+          fi
+          if echo "$OUT" | grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler"; then
+            echo "ERROR: non-standard axiom detected!"
+            exit 1
+          fi
+          echo "All $COUNT theorems depend strictly on standard axioms."
+
+  mpmath-verify:
+    name: Independent mpmath.iv Verifier (${{ matrix.system }} ${{ matrix.cycle }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: deg9, cycle: C1 }
+          - { system: deg9, cycle: C2 }
+          - { system: deg9, cycle: C3 }
+          - { system: deg9, cycle: C4 }
+          - { system: deg9, cycle: C5 }
+          - { system: deg9, cycle: C6 }
+          - { system: deg8, cycle: C1 }
+          - { system: deg8, cycle: C2 }
+          - { system: deg8, cycle: C3 }
+          - { system: deg8, cycle: C4 }
+          - { system: deg8, cycle: C5 }
+          - { system: deg7, cycle: C1 }
+          - { system: deg7, cycle: C2 }
+          - { system: deg7, cycle: C3 }
+          - { system: deg7, cycle: C4 }
+          - { system: deg7, cycle: C5 }
+          - { system: deg6, cycle: C1 }
+          - { system: deg6, cycle: C2 }
+          - { system: deg6, cycle: C3 }
+          - { system: deg6, cycle: C4 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SHA-256 checksums
+        run: sha256sum -c verifier/SHA256SUMS
+      - name: Install mpmath
+        run: pip install mpmath
+      - name: Certify ${{ matrix.system }} ${{ matrix.cycle }} in outward-rounded mpmath.iv
+        run: python3 verifier/verify_smale13.py --system "${{ matrix.system }}" --cycle "${{ matrix.cycle }}" --export-tubes "tubes_${{ matrix.system }}_${{ matrix.cycle }}.json"
+      - name: Upload certified tube boxes for pairwise disjointness audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: tubes-${{ matrix.system }}-${{ matrix.cycle }}
+          path: tubes_${{ matrix.system }}_${{ matrix.cycle }}.json
+
+  pairwise-disjointness:
+    name: Per-System Pairwise Disjointness Audit (41 / 41 Pairs)
+    runs-on: ubuntu-latest
+    needs: [mpmath-verify]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SHA-256 checksums
+        run: sha256sum -c verifier/SHA256SUMS
+      - name: Install mpmath
+        run: pip install mpmath
+      - name: Download all 20 certified tube artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ci_tubes
+          pattern: tubes-*
+      - name: Verify all 20 cycles are distinct and all 41 intra-system pairs are strictly disjoint
+        run: python3 verifier/verify_smale13.py --check-disjoint ci_tubes
+
+  paper-build:
+    name: Pure 7-bit ASCII Check & Tectonic PDF Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pure 7-bit ASCII on LaTeX source, verifier & data
+        run: |
+          python3 -c '
+          for p in ["paper/main.tex", "verifier/verify_smale13.py", "data/smale13_systems.json"]:
+              data = open(p, "rb").read()
+              bad = [i for i, b in enumerate(data) if b >= 128]
+              assert not bad, f"{p}: Non-ASCII bytes found at offsets {bad[:10]}"
+              print(f"Pure 7-bit ASCII verified: {p} ({len(data)} bytes).")
+          '
+      - name: Install Tectonic and compile PDF
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic -X compile paper/main.tex
+          test -s paper/main.pdf
