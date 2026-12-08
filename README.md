@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/ivan-fr/smale13-lienard-cycles/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/smale13-lienard-cycles/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24942925.svg)](https://doi.org/10.5281/zenodo.24942925)
+[![HexagonMath](https://img.shields.io/badge/HexagonMath-2612.00701-purple.svg)](https://hexagonmath.org/2612.00701)
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-blue.svg)](paper/main.pdf)
 
 **Author:** Ivan Besevic (Independent Researcher — ORCID `0009-0004-4124-1465`)
